@@ -1,0 +1,61 @@
+// ACPL (All C Programming Languages) is a combiantion and natural interoperation language that allows developers to use C#, C, C++ in the same file with natural interop all unified under the C ABI (Yes this does make C# a Compiled lang)
+// nothing about each language changes in terms of syntax and how you use it. CPP is locked at C++11, C is locked at C17
+
+#pragma C-Sharp <namespace myCS>: {
+    using System; 
+
+    namespace helloworld 
+    {
+        class Program 
+        {
+            static void main()
+            {
+                Console.Writeline("Hello, world!");
+            }
+        }
+
+    }
+
+    return {helloworld}; // this returns helloworld and makes it global
+}; // this contains a pseudo-namespace which is a fake namespace in which is just a way of delinating what CS statement your referring to if you have multiples
+
+
+#pragma CPP <class myCpp>: {
+    #include <iostream>
+
+    int main() {
+        std::cout << "Hello, World!" << std::endl;
+        return 0;
+    }
+
+    return {main}; // this returns main and makes it global
+}; // this contains a pseudo-class which is a fake class in which is just a way of delinating what CPP statement your referring to if you have multiples
+
+#pragma C <int myC()>: {
+    #include <stdio.h>
+    int main() {
+        printf("Hello, World!");
+        return 0;
+    }
+
+    return {main}; // this returns main and makes it global
+}; // this contains a pseudo-function which is a fake function in which is just a way of delinating what C statement your referring to if you have multiples
+
+// interop
+
+#pragma interop<CPP, C-Sharp> {
+    var i = scanf("Hello, World!");
+    if (CPP.main().statement[0].long_char && statement[0].long_char == i) {
+       CPP.main().statement[0].long_char = C-Sharp.helloworld.main().statement[0].String; // this injects CPPs Hello,World! into C#'s Hello, world! resulting in "Hello, world!Hello, World!"
+    };
+
+    // a better approach
+
+    if (CPP.main().statement[0] && statement[0] == i) {
+        -C-Sharp.helloworld.main().statement[0].String; // this destroys the original statment
+        CPP.main().statement[0].long_char = C-Sharp.helloworld.main().statement[0].String;
+    };
+};
+
+
+
